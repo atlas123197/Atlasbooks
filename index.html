@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Атлас — Литературный портал</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0f0f1a 40%, #000 100%);
+        color: #fff;
+        font-family: 'Georgia', serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+
+    /* Шапка */
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 40px;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .brand img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 12px rgba(255,255,255,0.4));
+        transition: transform 0.3s;
+    }
+
+    .brand img:hover { transform: scale(1.08) rotate(-3deg); }
+
+    .brand h1 {
+        font-size: 1.9rem;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #fff, #bbb, #fff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 400;
+    }
+
+    header .tagline {
+        font-style: italic;
+        color: #888;
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+    }
+
+    /* Основной блок */
+    main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 28px 20px 10px;
+    }
+
+    /* Вкладка с нарисованной книгой */
+    .tab-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 28px;
+        border-radius: 40px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+        border: 1px solid rgba(255,255,255,0.2);
+        box-shadow: 0 0 25px rgba(255,255,255,0.1), inset 0 0 15px rgba(255,255,255,0.03);
+        margin-bottom: 24px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+    }
+
+    .tab-header:hover {
+        box-shadow: 0 0 35px rgba(255,255,255,0.35), inset 0 0 20px rgba(255,255,255,0.06);
+        transform: translateY(-2px);
+    }
+
+    .book-svg {
+        width: 30px;
+        height: 30px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: drop-shadow(0 0 6px rgba(255,255,255,0.6));
+    }
+
+    .tab-header span {
+        font-size: 1rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    /* Область просмотра */
+    .book-container {
+        width: 100%;
+        max-width: 950px;
+        height: 68vh;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0c0c14;
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow:
+            0 20px 60px rgba(0,0,0,0.8),
+            0 0 40px rgba(120,120,255,0.08),
+            inset 0 0 30px rgba(255,255,255,0.02);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    /* Панель выбора части */
+    .part-selector {
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(90deg, #12121e, #1a1a2e, #12121e);
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .part-label {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #777;
+        margin-right: 8px;
+    }
+
+    .part-btn {
+        position: relative;
+        background: rgba(255,255,255,0.04);
+        color: #ccc;
+        border: 1px solid rgba(255,255,255,0.15);
+        padding: 8px 22px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .part-btn:hover {
+        color: #fff;
+        border-color: #fff;
+        box-shadow: 0 0 18px rgba(255,255,255,0.3);
+    }
+
+    .part-btn.active {
+        background: linear-gradient(135deg, #ffffff, #d0d0e0);
+        color: #000;
+        border-color: #fff;
+        font-weight: bold;
+        box-shadow: 0 0 25px rgba(255,255,255,0.5);
+    }
+
+    /* PDF */
+    .pdf-viewer {
+        flex: 1;
+        width: 100%;
+        background: #05050a;
+    }
+
+    .pdf-viewer iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    /* Нижние вкладки книг */
+    footer {
+        padding: 22px 20px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        background: linear-gradient(0deg, #000, transparent);
+    }
+
+    .tabs-title {
+        font-size: 0.8rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #666;
+    }
+
+    .book-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .book-tab {
+        position: relative;
+        background: rgba(255,255,255,0.03);
+        color: #999;
+        border: 1px solid rgba(255,255,255,0.12);
+        padding: 12px 32px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 1rem;
+        letter-spacing: 1.5px;
+        transition: all 0.35s ease;
+    }
+
+    .book-tab::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #fff, #aaa);
+        opacity: 0;
+        transition: opacity 0.35s;
+        z-index: -1;
+    }
+
+    .book-tab:hover {
+        color: #fff;
+        border-color: rgba(255,255,255,0.5);
+        box-shadow: 0 0 25px rgba(255,255,255,0.25);
+        transform: translateY(-2px);
+    }
+
+    .book-tab.active {
+        background: linear-gradient(135deg, #ffffff, #e0e0f0);
+        color: #000;
+        border-color: #fff;
+        font-weight: bold;
+        box-shadow: 0 0 30px rgba(255,255,255,0.6);
+    }
+
+    .book-tab.active::after {
+        content: "★";
+        margin-left: 8px;
+        color: #000;
+    }
+
+    @media (max-width: 650px) {
+        header { flex-direction: column; gap: 8px; padding: 14px; }
+        header .tagline { display: none; }
+        .brand h1 { font-size: 1.4rem; letter-spacing: 4px; }
+        .book-container { height: 60vh; }
+        .book-tab { padding: 10px 20px; font-size: 0.9rem; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <img src="картинки/logo.png" alt="Атлас">
+        <h1>Атлас</h1>
+    </div>
+    <div class="tagline">Литература • Миры • Смыслы</div>
+</header>
+
+<main>
+    <!-- Вкладка с нарисованной книгой -->
+    <div class="tab-header" onclick="scrollToBooks()">
+        <svg class="book-svg" viewBox="0 0 24 24">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            <path d="M12 7v14"/>
+        </svg>
+        <span>Библиотека</span>
+    </div>
+
+    <!-- Просмотр книги -->
+    <div class="book-container">
+        <div class="part-selector">
+            <span class="part-label">Часть:</span>
+            <button class="part-btn active" data-pdf="Книги/Эпоха Машин (1).pdf">Часть I</button>
+        </div>
+        <div class="pdf-viewer">
+            <iframe id="pdf-frame" src=""></iframe>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="tabs-title">Выбор книги</div>
+    <div class="book-tabs" id="bookTabs">
+        <button class="book-tab active" data-pdf="Книги/Эпоха Машин (1).pdf">Эпоха Машин</button>
+    </div>
+</footer>
+
+<script>
+    const pdfFrame = document.getElementById('pdf-frame');
+
+    function loadPdf(path) {
+        pdfFrame.src = encodeURI(path) + "#toolbar=1&navpanes=0";
+    }
+
+    // Кнопки частей
+    document.querySelectorAll('.part-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadPdf(btn.dataset.pdf);
+        });
+    });
+
+    // Вкладки книг внизу
+    document.querySelectorAll('.book-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.book-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            loadPdf(tab.dataset.pdf);
+        });
+    });
+
+    // Загрузка по умолчанию
+    loadPdf('Книги/Эпоха Машин (1).pdf');
+
+    function scrollToBooks() {
+        document.getElementById('bookTabs').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
